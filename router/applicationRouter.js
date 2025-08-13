@@ -51,9 +51,13 @@ if(role !== "student"){
     res.send(createdApplication)
 })
 
-applicationRouter.patch("/:id",async(req,res) =>{
+applicationRouter.patch("/:id",authMiddleWare,async(req,res) =>{
     const id = req.params.id
     const data = req.body
+    const status = req.body
+    if(status && req.user.role !=="manager"){
+        res.send("status can change only manager")
+    }
     const foundApplication = await Application.findById(id)
     if(!foundApplication){
         res.send("application not found")
